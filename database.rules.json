@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "espaces": {
+      "$k": {
+        ".read": "$k.length >= 20",
+        ".write": "$k.length >= 20"
+      }
+    }
+  }
+}
