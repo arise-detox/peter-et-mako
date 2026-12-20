@@ -40,9 +40,10 @@ function onigiri() {
   g.scale.setScalar(.4); return g;
 }
 
+const AV = window.PM_AVATARS || {};
 const SPEC = {
-  peter: { file: 'avatars/peter.glb', x: -.36, face: .35 },
-  mako: { file: 'avatars/mako.glb', x: .36, face: -.35 }
+  peter: { file: AV.peter || 'avatars/peter.glb', x: -.36, face: .35 },
+  mako: { file: AV.mako || 'avatars/mako.glb', x: .36, face: -.35 }
 };
 const P = {};
 const loader = new GLTFLoader(); loader.register(p => new VRMLoaderPlugin(p));
