@@ -23,7 +23,9 @@ Les données passent par une base Firebase Realtime Database gratuite.
 1. Créer un projet sur https://console.firebase.google.com (Analytics inutile).
 2. Créer une **Realtime Database** (région Europe), en mode verrouillé.
 3. Onglet **Règles** : coller le contenu de `database.rules.json`, puis Publier.
-4. Paramètres du projet > Vos applications > ajouter une application **Web**, puis copier la configuration dans `firebase-config.js`.
+4. Copier l'adresse de la base (par ex. `https://xxx-default-rtdb.europe-west1.firebasedatabase.app`) dans `firebase-config.js`.
+
+L'appli parle directement à la base (REST et flux en direct), sans SDK ni clé.
 
 Sans configuration, l'appli fonctionne sur un seul téléphone.
 
