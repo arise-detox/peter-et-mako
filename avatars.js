@@ -9,7 +9,7 @@ let ren;
 try { ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' }) } catch (e) { say("La 3D ne peut pas s'afficher sur cet appareil."); throw e }
 ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); ren.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 50);
-cam.position.set(0, 1.45, 4.6); cam.lookAt(0, 1.35, 0);
+cam.position.set(0, 1.5, 4.6); cam.lookAt(0, 1.41, 0);
 scene.add(new THREE.HemisphereLight(0xffffff, 0xd6c8ff, 2.4));
 const key = new THREE.DirectionalLight(0xfff1e0, 2.4); key.position.set(1.2, 2.5, 3); scene.add(key);
 
@@ -80,6 +80,8 @@ function animate(c, t, dt) {
   const target = Object.assign({}, MOOD[k] || MOOD.none);
   if (c.hungry && !eating) target.sad = Math.max(target.sad || 0, .3);
   if (eating) { target.happy = .6; target.aa = Math.floor(t * 6) % 2 ? .8 : 0; delete target.sad }
+  if (!eating && c.talkLevel > .03 && performance.now() - c.talkAt < 400) target.aa = Math.min(1, c.talkLevel * 1.4);
+  else if (!eating && c.sayUntil > t) target.aa = Math.sin(t * 15) > 0 ? .65 : .1;
   if (hug || jump) { target.happy = 1; delete target.sad }
   if (t > c.nextBlink) { c.blinkEnd = t + .12; c.nextBlink = t + 2.5 + Math.random() * 3 }
   if (t < c.blinkEnd && !(target.happy > .8)) target.blink = 1;
@@ -96,7 +98,8 @@ function animate(c, t, dt) {
   B('spine').rotation.set(lean * .5 + br * .012, 0, tilt * .5);
   B('chest').rotation.set(br * .02, Math.sin(t * .6 + c.phase) * .04, 0);
   B('neck').rotation.set(lean * .4, 0, 0);
-  B('head').rotation.set(lean * .6, Math.sin(t * .5 + c.phase) * .08, tilt + Math.sin(t * .9 + c.phase) * .03);
+  const talking = c.sayUntil > t || (c.talkLevel > .03 && performance.now() - c.talkAt < 400);
+  B('head').rotation.set(lean * .6 + (talking ? Math.sin(t * 7) * .04 : 0), Math.sin(t * .5 + c.phase) * .08, tilt + Math.sin(t * .9 + c.phase) * .03);
   const lua = B('leftUpperArm'), rua = B('rightUpperArm'), lla = B('leftLowerArm'), rla = B('rightLowerArm');
   lua.rotation.set(0, 0, arm); rua.rotation.set(0, 0, -arm); lla.rotation.set(0, 0, .12); rla.rotation.set(0, 0, -.12);
   if (hug) { lua.rotation.set(0, -1.0, .35); rua.rotation.set(0, 1.0, -.35); lla.rotation.set(0, -.6, 0); rla.rotation.set(0, .6, 0) }
@@ -121,7 +124,9 @@ window.P3 = {
   set(id, k, hu) { state[id] = [k, hu]; if (P[id]) { P[id].mood = MOOD[k] ? k : 'none'; P[id].hungry = hu } },
   eat(id) { if (P[id]) P[id].eatUntil = performance.now() / 1000 - t0 + 2.4 },
   jump(id) { if (P[id]) P[id].jumpUntil = performance.now() / 1000 - t0 + 1.2 },
-  hug() { const t = performance.now() / 1000 - t0 + 2.6; for (const id in P) P[id].hugUntil = t }
+  hug() { const t = performance.now() / 1000 - t0 + 2.6; for (const id in P) P[id].hugUntil = t },
+  talk(id, level) { if (P[id]) { P[id].talkLevel = level; P[id].talkAt = performance.now() } },
+  say(id, sec) { if (P[id]) P[id].sayUntil = performance.now() / 1000 - t0 + sec }
 };
 Promise.all([load('peter'), load('mako')]).then(() => {
   say(''); for (const id in state) window.P3.set(id, ...state[id]);

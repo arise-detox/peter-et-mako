@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peter & Mako">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe7a0,#1b1430);--dots:light-dark(#ffd864,#281e45);--ink:light-dark(#2a1d3a,#f3ebff);--soft:light-dark(#6b5a7c,#bfb1d8);--card:light-dark(#fffaf0,#272040);--line:light-dark(#2a1d3a,#120c22);--peter:#3d7ff0;--mako:#ff5e9c;--ok:#2fb45a;--warn:#f2a91d;--bad:#e5484d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -48,11 +48,35 @@ h1{font:clamp(20px,6vw,32px)/1.2 'Press Start 2P',monospace;text-align:center;ma
 .fx{position:absolute;inset:0;pointer-events:none}
 .fx svg{position:absolute;bottom:38%;width:26px;fill:#ff4f8b;animation:float 2.4s ease-out forwards}
 @keyframes float{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-170px) scale(1.2);opacity:0}}
-.acts{display:flex;justify-content:center;gap:8%;margin-top:6%;width:84%}
-.act{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--shell2)}
-.act span{display:grid;place-items:center;width:clamp(56px,16vw,66px);aspect-ratio:1;border-radius:50%;background:#fff2c2;color:#6b5528;box-shadow:0 5px 0 rgba(0,0,0,.28),inset 0 -5px 0 rgba(0,0,0,.1);text-shadow:none}
+.acts{display:flex;justify-content:center;gap:3.5%;margin-top:6%;width:92%}
+.act{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font-weight:800;color:#fff;text-shadow:0 2px 0 var(--shell2)}
+.act .bdg{position:absolute;top:-6px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font:800 13px/20px Nunito,sans-serif;text-align:center;padding:0 6px;border:2px solid #fff;text-shadow:none}
+.act span{display:grid;place-items:center;width:clamp(50px,14vw,62px);aspect-ratio:1;border-radius:50%;background:#fff2c2;color:#6b5528;box-shadow:0 5px 0 rgba(0,0,0,.28),inset 0 -5px 0 rgba(0,0,0,.1);text-shadow:none}
 .act:active span{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
 .act svg{width:52%;height:52%}
+.stz{position:absolute;inset:0;pointer-events:none}
+.stb{position:absolute;top:19.5%;transform:translateX(-50%) rotate(-2deg);max-width:46%;background:#fff;border:2.5px solid #1d1424;border-radius:18px;padding:4px 10px 3px;color:#1d1424;box-shadow:2px 2px 0 #1d1424;pointer-events:auto;cursor:pointer;text-align:center;animation:pop .45s cubic-bezier(.3,1.7,.6,1)}
+.stb.peter{left:32%}.stb.mako{left:68%;transform:translateX(-50%) rotate(2deg)}
+.stb span{display:block;font:700 14px/1.15 'Comic Neue','Comic Sans MS',cursive;overflow-wrap:anywhere;max-height:2.4em;overflow:hidden}
+.stb::before,.stb::after{content:'';position:absolute;background:#fff;border:2.5px solid #1d1424;border-radius:50%}
+.stb::before{width:10px;height:10px;bottom:-12px;left:42%}.stb::after{width:6px;height:6px;bottom:-21px;left:48%}
+.stb.add{border-style:dashed;box-shadow:none;opacity:.85}.stb.add span{font:800 12px/1.2 Nunito,sans-serif;color:#6b5a7c}
+.bdz{position:absolute;left:0;right:0;top:53%;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+.bd{pointer-events:auto;position:relative;max-width:74%;background:#fff;border:3px solid #1d1424;border-radius:24px;padding:7px 14px 6px;color:#1d1424;box-shadow:4px 4px 0 #1d1424;transform:rotate(-1.5deg);animation:pop .45s cubic-bezier(.3,1.7,.6,1);cursor:pointer;text-align:left}
+.bd.mako{transform:rotate(1.5deg)}
+.bd>b{font:800 12px/1 Nunito,sans-serif;color:var(--peter)}.bd.mako>b{color:var(--mako)}
+.bd p{margin:3px 0 1px;font:700 17px/1.2 'Comic Neue','Comic Sans MS',cursive;overflow-wrap:anywhere;max-height:4.9em;overflow:hidden}
+.bd small{display:block;font:700 11px/1.3 Nunito,sans-serif;color:#6b5a7c}
+.bd::after,.bb::after{content:'';position:absolute;bottom:-14px;width:20px;height:20px;background:inherit;border-right:3px solid #1d1424;border-bottom:3px solid #1d1424;transform:rotate(45deg) skew(12deg,12deg)}
+.bd::after{top:-14px;bottom:auto;transform:rotate(225deg) skew(12deg,12deg)}.bd.peter::after{left:18%}.bd.mako::after{right:18%}
+@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+.vc{display:flex;align-items:center;gap:8px}
+.pl{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #1d1424;background:#ffd34d;display:grid;place-items:center;padding:0;color:#1d1424}
+.pl svg{width:18px;height:18px}
+.wv{display:flex;align-items:center;gap:2px;height:26px}.wv i{width:4px;border-radius:2px;background:#1d1424;height:var(--h)}
+.playing .wv i{animation:wv .5s ease-in-out infinite alternate}.playing .wv i:nth-child(2n){animation-delay:.15s}.playing .wv i:nth-child(3n){animation-delay:.3s}
+@keyframes wv{to{transform:scaleY(.35)}}
+.vc em{font:800 14px Nunito,sans-serif;font-style:normal}
 .st{text-align:center;color:var(--soft);font-weight:700;margin:14px 0 0;min-height:1.5em}
 </style>
 <h1>Peter & Mako</h1>
@@ -61,10 +85,13 @@ h1{font:clamp(20px,6vw,32px)/1.2 'Press Start 2P',monospace;text-align:center;ma
     <canvas id="cv" aria-label="Peter et Mako en 3D"></canvas>
     <div class="hud" id="hud"></div>
     <div class="fx" id="fx"></div>
+    <div class="stz" id="stz"></div>
+    <div class="bdz" id="bdz" aria-live="polite"></div>
   </div></div>
   <div class="acts">
     <button class="act" id="aMeal"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z" fill="currentColor"/><path d="M8 3l2 6M15 2l-1.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Repas</button>
     <button class="act" id="aMood"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><circle cx="15" cy="10" r="1.6" fill="currentColor"/><path d="M8 14.5a4.5 4.5 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>Humeur</button>
+    <button class="act" id="aMsg"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="currentColor"/><circle cx="8.5" cy="11" r="1.4" fill="#fff2c2"/><circle cx="12" cy="11" r="1.4" fill="#fff2c2"/><circle cx="15.5" cy="11" r="1.4" fill="#fff2c2"/></svg></span>Message<b class="bdg" id="bdg" hidden></b></button>
     <button class="act" id="aHug"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></svg></span>Câlin</button>
   </div>
 </div>
@@ -99,6 +126,22 @@ summary{font:12px/3.2 'Press Start 2P',monospace;cursor:pointer;min-height:44px}
 .me button{background:none;border:0;text-decoration:underline;font-weight:800;padding:10px 4px}
 </style>
 <section class="today" id="cards" aria-live="polite"></section>
+<style>
+.chat{max-width:560px;margin:16px auto 0}
+.chat header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chat h2{font:16px/1.3 'Press Start 2P',monospace;margin:0}
+.wr{margin-left:auto;border:3px solid var(--line);border-radius:14px;background:#fff2c2;color:#2a1d2e;font-weight:800;padding:8px 16px;box-shadow:0 3px 0 var(--line);min-height:44px}
+.th{display:flex;flex-direction:column;gap:14px;max-height:400px;overflow-y:auto;padding:4px 6px 12px}
+.tb{max-width:84%;display:flex;flex-direction:column;align-items:flex-start}
+.tb.mine{align-self:flex-end;align-items:flex-end}
+.bb{position:relative;background:#fff;color:#1d1424;border:3px solid #1d1424;border-radius:20px;padding:8px 13px;font:700 17px/1.25 'Comic Neue','Comic Sans MS',cursive;box-shadow:3px 3px 0 #1d1424;overflow-wrap:anywhere}
+.bb::after{width:14px;height:14px;bottom:-10px}
+.tb.peter .bb{background:#dce8ff}.tb.mako .bb{background:#ffe0ee}
+.tb.theirs .bb::after{left:16px}.tb.mine .bb::after{right:16px}
+.tb small{font-weight:700;font-size:13px;color:var(--soft);margin-top:10px}
+.empty{color:var(--soft);font-weight:700;margin:4px 0}
+</style>
+<section class="card chat" id="chat"></section>
 <p class="how">La vie dépend du dernier repas (elle baisse après 3 h sans manger) et de l'humeur du jour.</p>
 <details><summary>Journal</summary><ul class="jr" id="jr"></ul></details>
 <p class="me">Tu es <b id="meName">—</b> · <button id="chg">changer</button> · <button id="lnkBtn">lien pour l'autre</button></p>
@@ -116,6 +159,21 @@ summary{font:12px/3.2 'Press Start 2P',monospace;cursor:pointer;min-height:44px}
 .opt svg{width:40px;height:40px}
 .opt.peter{background:#cfe0ff}.opt.mako{background:#ffd3e6}
 .share{grid-column:1/-1;text-align:center;font-weight:700}.share p{margin:0 0 10px}.share input{width:100%;font:15px/1.4 ui-monospace,monospace;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#2a1d2e;margin-bottom:10px}
+.cmp{grid-column:1/-1;display:grid;gap:12px}
+.qp{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.qk{flex:none;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font-weight:700;padding:8px 12px;min-height:40px}
+.wrow{display:flex;gap:8px;align-items:flex-end}
+.wrow textarea{flex:1;font:700 17px/1.3 'Comic Neue','Comic Sans MS',cursive;border:3px solid var(--line);border-radius:18px;padding:10px 12px;resize:none;min-height:58px;background:#fff;color:#1d1424}
+.sendb{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--line);background:#ffd34d;color:#1d1424;box-shadow:0 3px 0 var(--line);display:grid;place-items:center;padding:0}
+.sendb svg{width:24px;height:24px}
+.rec{display:grid;gap:8px}
+.recing{display:flex;align-items:center;gap:10px;font-weight:800;min-height:58px}
+.recing .dot{width:14px;height:14px;border-radius:50%;background:var(--bad);animation:rb 1s steps(1) infinite}
+@keyframes rb{50%{opacity:.2}}
+.lvl{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--soft) 30%,transparent);overflow:hidden}.lvl i{display:block;height:100%;width:0;background:var(--bad);transition:width .08s}
+.recdone{display:grid;grid-template-columns:1fr 1fr;gap:8px}.recdone .sendv{grid-column:1/-1;background:#c9f2c7}
+.opt.mic{flex-direction:row;gap:10px}.opt.mic svg{width:26px;height:26px}
+.rnote{color:var(--soft);font-weight:700;text-align:center;margin:0}
 .close{display:block;margin:14px auto 0;background:none;border:0;font-weight:800;text-decoration:underline;padding:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:#2a1d2e;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-weight:800;z-index:12;transition:transform .25s;max-width:calc(100% - 32px)}
 .toast.show{transform:translate(-50%,0)}
@@ -148,7 +206,18 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-
 
 let docs={peter:{},mako:{}},live={peter:false,mako:false},db=null,offline=false,slow=false,readErr=false;
 let me=IDS.includes(ls.get('pm-me'))?ls.get('pm-me'):null;
-let sheetKind=null,pendingHug=null;
+let sheetKind=null,pendingHug=null,chats={peter:[],mako:[]};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4l2 8-2 8zm2-8h9" fill="currentColor"/></svg>';
+const QUICK=['Je pense à toi','Tu me manques','Bien arrivé·e','J\'arrive bientôt','On mange quoi ce soir ?','Bonne nuit','Courage pour aujourd\'hui'];
+const STQ=['Au travail','À la salle','En route','Fatigué·e','Dispo pour un appel','En réunion','Je dors'];
+const fmtDur=d=>{d=Math.max(1,Math.round(num(d)));return Math.floor(d/60)+':'+pad(d%60)};
+const WAVE=[7,14,20,11,24,16,9,18,13,22,8,15].map(h=>`<i style="--h:${h}px"></i>`).join('');
+function msgsOf(id){const L=Array.isArray(chats[id])?chats[id]:[];return L.map(m=>{if(!m||typeof m!=='object')return null;const at=num(m.at),mid=String(m.id||'');if(!at||!/^[a-z0-9]{6,32}$/.test(mid))return null;if(m.t==='text'&&typeof m.text==='string'&&m.text.trim())return{id:mid,t:'text',text:m.text.slice(0,300),at,from:id};if(m.t==='voice')return{id:mid,t:'voice',dur:num(m.dur),at,from:id};return null}).filter(Boolean)}
+const allMsgs=()=>[...msgsOf('peter'),...msgsOf('mako')].sort((a,b)=>a.at-b.at);
+const unread=()=>me?msgsOf(other(me)).filter(m=>m.at>num(ls.get('pm-chat-seen'))).sort((a,b)=>a.at-b.at):[];
 
 const meal=id=>{const m=docs[id]&&docs[id].meal;return m&&lab(MEALS,m.k)&&num(m.at)?{k:m.k,at:num(m.at)}:null};
 const mood=id=>{const m=docs[id]&&docs[id].mood;return m&&lab(MOODS,m.k)&&num(m.at)?{k:m.k,at:num(m.at)}:null};
@@ -180,7 +249,30 @@ function render(){
   $('jr').innerHTML=all.length?all.map(e=>`<li><time>${ago(e.at)}</time><span><b class="${e.who}">${NICE[e.who]}</b> ${e.txt}</span></li>`).join(''):'<li>Rien pour l\'instant.</li>';
   $('st').textContent=readErr?"Pas d'accès aux données : demande à Peter de te partager l'appli.":!isReady()?(slow?'Connexion…':'Chargement…'):mode==='nospace'?'Crée votre espace à deux pour partager.':offline?(hasFb()?'Connexion impossible : vérifie ta connexion internet.':'Partage pas encore configuré : tout reste sur ce téléphone.'):'';
   if(window.P3)for(const id of IDS)P3.set(id,freshMood(id)||'none',life(id).hungry&&isReady());
+  renderChat();renderStatus();
 }
+function msgBody(m){return m.t==='text'?esc(m.text):`<span class="vc${playing&&playing.id===m.id?' playing':''}"><button class="pl" data-play="${m.id}" data-from="${m.from}" aria-label="Écouter le vocal">${playing&&playing.id===m.id?PAUSE:PLAY}</button><span class="wv">${WAVE}</span><em>${fmtDur(m.dur)}</em></span>`}
+const statusOf=id=>{const s=docs[id]&&docs[id].status;return s&&typeof s.text==='string'&&s.text.trim()&&Date.now()-num(s.at)<864e5?{text:s.text.slice(0,40),at:num(s.at)}:null};
+function renderStatus(){
+  const z=$('stz'),html=IDS.map(id=>{const st=statusOf(id);if(st)return `<div class="stb ${id}" data-status="${id}"><span>${esc(st.text)}</span></div>`;return id===me&&isReady()?`<div class="stb ${id} add" data-status="${id}"><span>+ mon statut</span></div>`:''}).join('');
+  if(html!==z._h){z._h=html;z.innerHTML=html}
+}
+function renderChat(){
+  const L=allMsgs().slice(-25),th=$('chat'),box=th.querySelector('.th'),atEnd=!box||box.scrollHeight-box.scrollTop-box.clientHeight<40;
+  const html=`<header><h2>Messages</h2><button class="wr" id="wr">Écrire</button></header><div class="th">${L.length?L.map(m=>`<div class="tb ${m.from===me?'mine':'theirs'} ${m.from}"><div class="bb">${msgBody(m)}</div><small>${NICE[m.from]} · ${ago(m.at)}</small></div>`).join(''):`<p class="empty">Pas encore de message. Écris un mot ou envoie un vocal${me?' à '+NICE[other(me)]:''}.</p>`}</div>`;
+  if(html!==th._h){th._h=html;th.innerHTML=html;const nb=th.querySelector('.th');if(atEnd)nb.scrollTop=nb.scrollHeight}
+  const u=unread().length,b=$('bdg');b.hidden=!u;b.textContent=u>9?'9+':u;
+  const top=unread().pop();if(top&&(!bubble||bubble.id!==top.id)&&!sheetKind)showBubble(top);
+}
+let bubble=null,bubbleT=null;
+function showBubble(m,auto){
+  bubble=m;clearTimeout(bubbleT);
+  $('bdz').innerHTML=`<div class="bd ${m.from}" data-close="1"><b>${NICE[m.from]}</b><p>${msgBody(m)}</p><small>${ago(m.at)}${auto?'':' · touche pour fermer'}</small></div>`;
+  if(m.t==='text'&&window.P3)P3.say(m.from,Math.min(4,1.2+m.text.length/16));
+  if(auto)bubbleT=setTimeout(hideBubble,auto);
+}
+function hideBubble(){if(bubble&&me&&bubble.from!==me)markSeen(bubble.at);bubble=null;clearTimeout(bubbleT);$('bdz').innerHTML='';renderChat()}
+function markSeen(at){const all=unread();const t=Math.max(num(ls.get('pm-chat-seen')),at||(all.length?all[all.length-1].at:0));ls.set('pm-chat-seen',t)}
 
 const q={peter:Promise.resolve(),mako:Promise.resolve()};
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
@@ -197,14 +289,15 @@ function openSheet(kind){
   sheetKind=kind;let h='';
   if(kind==='space'){$('sht').textContent='Votre espace à deux';h=`<div class="share"><p>Pour vous voir l'un l'autre, il faut un espace privé. Une seule personne le crée, puis envoie le lien à l'autre.</p></div><button class="opt ${me||'peter'}" data-space="new">Créer notre espace</button><button class="opt" data-space="later">Mako (ou Peter) m'a envoyé un lien</button>`}
   else if(kind==='share'){$('sht').textContent='Envoie ce lien';h=`<div class="share"><p>Envoie ce lien à ${me?NICE[other(me)]:"l'autre"} par message. Toute personne qui l'a peut voir vos repas et humeurs : garde-le entre vous.</p><input id="lnk" readonly value="${shareLink()}"></div><button class="opt" data-share="copy">Copier le lien</button>${navigator.share?'<button class="opt" data-share="send">Envoyer…</button>':''}`}
+  else if(kind==='msg'){$('sht').textContent='Message à '+NICE[other(me)];h=`<div class="cmp"><div class="qp">${QUICK.map((q,i)=>`<button class="qk" data-quick="${i}">${esc(q)}</button>`).join('')}</div><div class="wrow"><textarea id="mtx" maxlength="200" rows="2" placeholder="Écris à ${NICE[other(me)]}…" aria-label="Message"></textarea><button class="sendb" data-send="1" aria-label="Envoyer le message">${SEND}</button></div><div class="rec" id="rec"></div></div>`}
   else if(kind==='who'){$('sht').textContent='Qui es-tu ?';h=IDS.map(id=>`<button class="opt ${id}" data-who="${id}">Je suis ${NICE[id]}</button>`).join('')}
   else if(kind==='meal'){$('sht').textContent="J'ai mangé…";const tm=todayMeals(me);h=MEALS.map(([k,l])=>{const x=tm.filter(e=>e.k===k);return `<button class="opt" data-meal="${k}">${l}${x.length?`<small>déjà à ${hm(x[x.length-1].at)}</small>`:''}</button>`}).join('')}
-  else if(kind==='mood'){$('sht').textContent='Je me sens…';h=MOODS.map(([k,l])=>`<button class="opt" data-mood="${k}">${faceSVG(k)}${l}</button>`).join('')}
-  $('opts').innerHTML=h;$('shx').hidden=kind==='who'&&!me;$('shx').textContent=kind==='share'?'Terminé':'Fermer';
+  else if(kind==='mood'){$('sht').textContent='Je me sens…';const st=statusOf(me);h=MOODS.map(([k,l])=>`<button class="opt" data-mood="${k}">${faceSVG(k)}${l}</button>`).join('')+`<div class="cmp"><h3 style="margin:8px 0 0">Mon statut (24 h)</h3><div class="qp">${STQ.map((q,i)=>`<button class="qk" data-stq="${i}">${esc(q)}</button>`).join('')}</div><div class="wrow"><textarea id="stx" maxlength="40" rows="1" placeholder="Ex. : au resto avec les collègues" aria-label="Mon statut">${st?esc(st.text):''}</textarea><button class="sendb" data-stset="1" aria-label="Publier le statut">${SEND}</button></div>${st?'<button class="opt" data-stdel="1">Retirer mon statut</button>':''}</div>`}
+  $('opts').innerHTML=h;$('shx').hidden=kind==='who'&&!me;if(kind==='msg')drawRec('idle');$('shx').textContent=kind==='share'?'Terminé':'Fermer';
   $('scrim').hidden=false;requestAnimationFrame(()=>$('sheet').classList.add('open'));
-  const f=$('opts').querySelector('button');if(f)setTimeout(()=>f.focus({preventScroll:true}),260);
+  const f=kind==='msg'?null:$('opts').querySelector('button');if(f)setTimeout(()=>f.focus({preventScroll:true}),260);
 }
-function closeSheet(){if(sheetKind==='who'&&!me)return;sheetKind=null;$('sheet').classList.remove('open');$('scrim').hidden=true;if(pendingHug){const p=pendingHug;pendingHug=null;gotHug(p)}}
+function closeSheet(){if(sheetKind==='who'&&!me)return;if(sheetKind==='msg')recCancel();sheetKind=null;$('sheet').classList.remove('open');$('scrim').hidden=true;if(pendingHug){const p=pendingHug;pendingHug=null;gotHug(p)}}
 function guard(){if(!me){openSheet('who');return false}if(!isReady()){toast('Connexion en cours, patiente une seconde.');return false}return true}
 
 function pick(id){me=id;ls.set('pm-me',id);closeSheet();render();checkHug();if(mode==='nospace')setTimeout(()=>openSheet('space'),300)}
@@ -214,10 +307,86 @@ function sendHug(){if(!guard())return;const at=Date.now(),o=other(me);const undo
 function gotHug(from){if(sheetKind){pendingHug=from;return}hearts();if(window.P3)P3.hug();toast(NICE[from]+" t'envoie un câlin")}
 function checkHug(){if(!me)return;const h=docs[me].hug;const at=num(h&&h.at);if(at&&IDS.includes(h.from)&&h.from!==me&&at>num(ls.get('pm-hug'))&&Date.now()-at<864e5){ls.set('pm-hug',at);gotHug(h.from)}}
 
+/* ---------- messages et vocaux ---------- */
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function getDoc(p){const s=await db.doc(p).get();return s&&s.exists?s.data():null}
+function saveChat(list){
+  const keep=list.slice(-30),drop=list.slice(0,-30);chats[me]=keep;render();
+  if(!db||offline){toast("Pas de connexion : message non envoyé.");return Promise.resolve()}
+  for(const m of drop)if(m.t==='voice')db.doc('voice/'+m.id).delete().catch(()=>{});
+  return db.doc('chat/'+me).set({msgs:keep}).catch(e=>{console.log('chat',e);toast("Message non envoyé. Vérifie ta connexion.")});
+}
+function sendText(){
+  const t=$('mtx'),v=(t&&t.value||'').trim().slice(0,200);if(!v){t&&t.focus();return}
+  const m={id:newId(),t:'text',text:v,at:Date.now()};closeSheet();
+  saveChat([...msgsOf(me).map(({from,...x})=>x),m]);showBubble({...m,from:me},3500);
+}
+let rec=null;
+const MIMES=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm'];
+function drawRec(st,msg){
+  const r=$('rec');if(!r)return;
+  if(st==='idle')r.innerHTML=`<button class="opt mic" data-rec="start">${MIC}Enregistrer un vocal</button>`;
+  else if(st==='on')r.innerHTML=`<div class="recing"><span class="dot"></span><b id="rt">0:00</b><span class="lvl"><i id="rl"></i></span><button class="opt" data-rec="stop">Arrêter</button></div>`;
+  else if(st==='done')r.innerHTML=`<div class="recdone"><button class="opt" data-rec="play">Écouter (${fmtDur(rec.dur)})</button><button class="opt" data-rec="redo">Recommencer</button><button class="opt sendv" data-rec="send">Envoyer le vocal</button></div>`;
+  else r.innerHTML=`<p class="rnote">${esc(msg)}</p><button class="opt mic" data-rec="start">${MIC}Réessayer</button>`;
+}
+async function recStart(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){drawRec('note',"Les vocaux ne marchent pas ici. Ouvre l'appli installée sur ton téléphone.");return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){drawRec('note',window.claude?"Les vocaux ne marchent pas dans Claude. Utilise l'appli GitHub sur ton téléphone.":"Micro refusé. Autorise le micro pour cette appli dans les réglages du téléphone.");return}
+  const mime=MIMES.find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+  let mr;try{mr=new MediaRecorder(stream,mime?{mimeType:mime,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}catch(e){mr=new MediaRecorder(stream)}
+  rec={mr,stream,chunks:[],start:Date.now(),mime:mr.mimeType||mime||'audio/webm'};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)rec&&rec.chunks.push(e.data)};
+  mr.onstop=()=>{if(!rec)return;stream.getTracks().forEach(t=>t.stop());clearInterval(rec.tick);if(rec.ac)rec.ac.close().catch(()=>{});if(rec.cancel){rec=null;return}rec.blob=new Blob(rec.chunks,{type:rec.mime});rec.dur=(Date.now()-rec.start)/1000;if(rec.dur<0.8||!rec.blob.size){rec=null;drawRec('note','Trop court. Appuie, parle, puis appuie sur Arrêter.');return}drawRec('done')};
+  mr.start(250);drawRec('on');
+  try{const AC=window.AudioContext||window.webkitAudioContext;rec.ac=new AC();const an=rec.ac.createAnalyser();an.fftSize=256;rec.ac.createMediaStreamSource(stream).connect(an);const buf=new Uint8Array(256);rec.an=()=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const d=(v-128)/128;s+=d*d}return Math.min(1,Math.sqrt(s/256)*4)}}catch(e){}
+  rec.tick=setInterval(()=>{if(!rec)return;const d=(Date.now()-rec.start)/1000,t=$('rt'),l=$('rl');if(t)t.textContent=fmtDur(d);if(l&&rec.an)l.style.width=Math.round(rec.an()*100)+'%';if(d>=60)recAction('stop')},100);
+}
+function recCancel(){if(rec){if(rec.mr&&rec.mr.state!=='inactive'){rec.cancel=true;rec.mr.stop()}else rec=null}if(recAudio){recAudio.pause();recAudio=null}}
+let recAudio=null;
+function blobB64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(b)})}
+async function recAction(a){
+  if(a==='start')return recStart();
+  if(a==='stop'){if(rec&&rec.mr.state!=='inactive')rec.mr.stop();return}
+  if(a==='redo'){recCancel();rec=null;return recStart()}
+  if(a==='play'&&rec&&rec.blob){if(recAudio){recAudio.pause();recAudio=null;return}recAudio=new Audio(URL.createObjectURL(rec.blob));recAudio.onended=()=>{recAudio=null};recAudio.play().catch(()=>{});return}
+  if(a==='send'&&rec&&rec.blob){
+    if(rec.blob.size>900000){drawRec('note','Vocal trop long. Recommence en plus court.');rec=null;return}
+    if(!db||offline){toast("Pas de connexion : vocal non envoyé.");return}
+    const r=rec,id=newId(),at=Date.now();rec=null;closeSheet();toast('Envoi du vocal…');
+    try{const data=await blobB64(r.blob);await db.doc('voice/'+id).set({mime:r.mime,data,from:me,at});vcache[id]=URL.createObjectURL(r.blob);
+      await saveChat([...msgsOf(me).map(({from,...x})=>x),{id,t:'voice',dur:Math.round(r.dur),at}]);toast('Vocal envoyé à '+NICE[other(me)])}
+    catch(e){console.log('voice',e);toast("Vocal non envoyé. Vérifie ta connexion.")}
+  }
+}
+const vcache={};let playing=null,actx=null;
+function stopVoice(){if(!playing)return;const p=playing;playing=null;p.a.pause();if(window.P3)P3.talk(p.from,0);renderChat();if(bubble)showBubble(bubble)}
+async function playVoice(m){
+  stopVoice();if(me&&m.from!==me)markSeen(m.at);
+  try{
+    let url=vcache[m.id];
+    if(!url){const v=await getDoc('voice/'+m.id);if(!v||!v.data)throw new Error('absent');const bin=atob(v.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);url=vcache[m.id]=URL.createObjectURL(new Blob([u],{type:v.mime||'audio/mp4'}))}
+    const a=new Audio(url);playing={id:m.id,a,from:m.from};a.onended=()=>{if(playing&&playing.a===a)stopVoice()};
+    try{const AC=window.AudioContext||window.webkitAudioContext;actx=actx||new AC();await actx.resume();const src=actx.createMediaElementSource(a),an=actx.createAnalyser();an.fftSize=256;src.connect(an);an.connect(actx.destination);const buf=new Uint8Array(256);
+      const tick=()=>{if(!playing||playing.a!==a)return;an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const d=(v-128)/128;s+=d*d}if(window.P3)P3.talk(m.from,Math.min(1,Math.sqrt(s/256)*5));requestAnimationFrame(tick)};tick()}
+    catch(e){if(window.P3)P3.say(m.from,m.dur||2)}
+    await a.play();renderChat();if(bubble)showBubble(bubble);
+  }catch(e){console.log('play',e);playing=null;toast("Ce vocal n'est plus disponible.")}
+}
+
 $('aMeal').addEventListener('click',()=>{if(guard())openSheet('meal')});
 $('aMood').addEventListener('click',()=>{if(guard())openSheet('mood')});
 $('aHug').addEventListener('click',sendHug);
-$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.space==='new'){space=newKey();ls.set('pm-key',space);openSheet('share');connect();return}if(b.dataset.space==='later'){closeSheet();toast("Ouvre le lien qu'on t'a envoyé, sur ce téléphone.");return}if(b.dataset.share==='copy'){const i=$('lnk');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>toast('Lien copié'),()=>{document.execCommand('copy');toast('Lien copié')});return}if(b.dataset.share==='send'){navigator.share({title:'Peter & Mako',text:'Notre tamagotchi à deux',url:shareLink()}).catch(()=>{});return}if(b.dataset.who)pick(b.dataset.who);else if(b.dataset.meal)logMeal(b.dataset.meal);else if(b.dataset.mood)logMood(b.dataset.mood)});
+$('aMsg').addEventListener('click',()=>{if(!guard())return;markSeen();if(bubble)hideBubble();openSheet('msg')});
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-play]');if(p){e.stopPropagation();const m=allMsgs().find(x=>x.id===p.dataset.play);if(m){if(playing&&playing.id===m.id)stopVoice();else playVoice(m)}return}
+  if(e.target.closest('[data-close]')){hideBubble();return}
+  const sb=e.target.closest('[data-status]');if(sb){const id=sb.dataset.status;if(id===me){if(guard())openSheet('mood')}else{const st=statusOf(id);if(st)toast(NICE[id]+' : '+st.text+' ('+ago(st.at)+')')}return}
+  if(e.target.closest('#wr')){if(!guard())return;markSeen();if(bubble)hideBubble();openSheet('msg')}
+});
+$('opts').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){if(e.target.id==='mtx'){e.preventDefault();sendText()}else if(e.target.id==='stx'){e.preventDefault();setStatus()}}});
+function setStatus(){const t=$('stx'),v=(t&&t.value||'').replace(/\s+/g,' ').trim().slice(0,40);if(!v){t&&t.focus();return}closeSheet();const at=Date.now();const undo=save(me,{status:{text:v,at}},{t:'status',at});toast('Statut publié pour 24 h',undo);if(window.P3)P3.say(me,1.5)}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.space==='new'){space=newKey();ls.set('pm-key',space);openSheet('share');connect();return}if(b.dataset.space==='later'){closeSheet();toast("Ouvre le lien qu'on t'a envoyé, sur ce téléphone.");return}if(b.dataset.share==='copy'){const i=$('lnk');i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>toast('Lien copié'),()=>{document.execCommand('copy');toast('Lien copié')});return}if(b.dataset.share==='send'){navigator.share({title:'Peter & Mako',text:'Notre tamagotchi à deux',url:shareLink()}).catch(()=>{});return}if(b.dataset.stq){const t=$('stx');t.value=STQ[+b.dataset.stq];setStatus();return}if(b.dataset.stset){setStatus();return}if(b.dataset.stdel){closeSheet();const undo=save(me,{status:null},{t:'status',at:Date.now()});toast('Statut retiré',undo);return}if(b.dataset.quick){const t=$('mtx');t.value=QUICK[+b.dataset.quick];t.focus();return}if(b.dataset.send){sendText();return}if(b.dataset.rec){recAction(b.dataset.rec);return}if(b.dataset.who)pick(b.dataset.who);else if(b.dataset.meal)logMeal(b.dataset.meal);else if(b.dataset.mood)logMood(b.dataset.mood)});
 $('shx').addEventListener('click',closeSheet);$('scrim').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetKind)closeSheet()});
 $('chg').addEventListener('click',()=>openSheet('who'));
@@ -242,7 +411,9 @@ function firebaseDb(key){
         es.addEventListener('patch',e=>{const m=JSON.parse(e.data);for(const k in m.data)put(m.path.replace(/\/$/,'')+'/'+k,m.data[k]);emit()});
         es.addEventListener('cancel',()=>{es.close();err&&err(new Error('accès refusé'))});};
       open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&es&&es.readyState===2)open()});},
-    set(v){return fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status)})}}}};
+    set(v){return fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status)})},
+    get(){return fetch(url).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(v=>({exists:v!=null,data:()=>v}))},
+    delete(){return fetch(url,{method:'DELETE'})}}}};
 }
 function newKey(){const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'[b%56]).join('')}
 const shareLink=()=>location.origin+location.pathname+'#k='+space;
@@ -254,6 +425,7 @@ async function connect(){
   clearTimeout(t);slow=false;
   if(!db){offline=true;render();return}
   offline=false;
+  for(const id of IDS)db.doc('chat/'+id).onSnapshot(s=>{const d=s.exists?s.data():{};let L=d&&d.msgs;if(L&&!Array.isArray(L))L=Object.keys(L).sort((a,b)=>a-b).map(k=>L[k]);chats[id]=Array.isArray(L)?L:[];renderChat()},e=>console.log('chat',e));
   for(const id of IDS)db.doc('pets/'+id).onSnapshot(s=>{docs[id]=s.exists?{...s.data()}:{};if(!s.metadata||!s.metadata.fromCache)live[id]=true;readErr=false;if(id===me)checkHug();render()},e=>{console.log('db',e);readErr=true;render()});
 }
 

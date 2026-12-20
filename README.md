@@ -3,6 +3,10 @@
 Le tamagotchi à deux. Peter et Mako, deux petits avatars 3D, vivent dans une coque en forme d'œuf.
 Chacun note ses repas et son humeur, voit la barre de vie et les repas du jour de l'autre, et lui envoie des câlins.
 
+- **Messages** écrits et **vocaux** (jusqu'à 1 min), affichés en bulles de BD au-dessus de l'écran ; l'avatar bouge la bouche au rythme de la voix.
+- **Statut 24 h** : une bulle de pensée au-dessus de chaque personnage, qui disparaît d'elle-même après 24 h.
+- Fil de discussion façon BD sous les fiches, avec pastille des messages non lus.
+
 ## Utilisation
 
 1. Ouvrir l'appli sur chaque téléphone et choisir « Je suis Peter » ou « Je suis Mako ».
