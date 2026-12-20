@@ -1,5 +1,5 @@
-const CACHE = 'peter-mako-v1';
-const SHELL = ['./', 'index.html', 'manifest.json', 'firebase-config.js', 'vendor/three.min.js', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'peter-mako-v2';
+const SHELL = ['avatars.js', 'avatars/peter.glb', 'avatars/mako.glb', 'vendor/three.module.min.js', 'vendor/three-vrm.module.min.js', 'vendor/jsm/loaders/GLTFLoader.js', 'vendor/jsm/utils/BufferGeometryUtils.js', './', 'index.html', 'manifest.json', 'firebase-config.js', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

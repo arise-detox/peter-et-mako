@@ -33,8 +33,13 @@ Ne publiez jamais ce lien.
 
 ## Fichiers
 
-- `index.html` : toute l'appli (interface, 3D avec Three.js r128, synchronisation)
+- `index.html` : l'interface, la barre de vie, la synchronisation
+- `avatars.js` + `avatars/` : les deux personnages 3D (three.js + three-vrm), expressions et animations
 - `firebase-config.js` : configuration Firebase
 - `database.rules.json` : règles de sécurité de la base
 - `sw.js`, `manifest.json`, `icons/` : installation sur l'écran d'accueil et usage hors ligne
-- `vendor/three.min.js` : Three.js r128 (licence MIT)
+- `vendor/` : three.js 0.169 et @pixiv/three-vrm 3.4 (licence MIT)
+
+## Crédits
+
+Les personnages partent des modèles d'exemple VRoid « HairSample_Male » et « Sendagaya Shino » (VRoid Project, licence CC0), recolorés et adaptés : peau, cheveux, yeux, barbe, vêtements, bonnet en crochet.
